@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Companion</title>
+<meta name="claude:search" content="A blind investment teaser for an early-stage connected pet care business in India. Readers move through an illustrative day with a pet, explore revenue streams and see the stage and raise. Violet and marigold design.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1fb;--ink:#241b4d;--card:#fff;--hi:#ffb627;--deep:#3b2a8c;--mute:#5d5683;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171233;--ink:#f1eeff;--card:#241c4a;--mute:#b4addb;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171233;--ink:#f1eeff;--card:#241c4a;--mute:#b4addb;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 20px 56px}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.5rem,11vw,4.6rem);font-weight:800}
+h2{font-size:1.8rem;margin:56px 0 14px}
+p{margin:12px 0;max-width:60ch}
+small{color:var(--mute);display:block}
+.day{background:var(--deep);color:#fff;border-radius:28px;padding:22px;margin-top:28px}
+.ring{width:150px;height:150px;margin:6px auto 18px;border-radius:50%;background:var(--hi);color:#241b4d;display:grid;place-items:center;position:relative;font:800 1.7rem 'Bricolage Grotesque',system-ui}
+.ring:before,.ring:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--hi);animation:p 2.4s ease-out infinite}
+.ring:after{animation-delay:1.2s}
+@keyframes p{to{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ring:before,.ring:after{animation:none;display:none}}
+input[type=range]{width:100%;accent-color:var(--hi);height:32px}
+.msg{min-height:6.5em}.msg b{display:block;font-size:1.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:99px;padding:8px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--hi);color:#241b4d}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.panel{background:var(--card);border-radius:18px;padding:6px 20px;margin-top:12px;min-height:8em}
+.big{font-size:3rem;font-weight:800}
+ol{list-style:none;padding:0;margin:0}
+li{border-left:4px solid var(--mute);padding:0 0 16px 16px;color:var(--mute)}
+li.on{border-color:var(--hi);color:var(--ink)}
+footer{margin-top:48px;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>What does your pet do when you’re away?</h1>
+<p><b>Investment opportunity in a pet care start-up.</b> An early-stage Indian business is building a smart wearable and app to help owners answer that.</p>
+
+<section class="day" aria-label="A day with the wearable">
+<div class="ring" id="time" aria-hidden="true"></div>
+<input id="r" type="range" min="0" max="3" value="0" aria-label="Move through the day">
+<div class="msg" aria-live="polite"><b id="t"></b><span id="d"></span></div>
+<span style="font-size:.85rem;opacity:.8">Slide through the day. Illustration of intended features, not live data.</span>
+</section>
+
+<h2>Why now</h2>
+<div class="big">~₹50,000 crore</div>
+<p>Industry estimates of India’s pet care market in the early 2030s. Care is still split across clinics, stores, brands and apps.</p>
+
+<h2>How it earns</h2>
+<div class="tabs" id="tabs">
+<button aria-pressed="true">Device</button><button aria-pressed="false">Subscription</button><button aria-pressed="false">Products and services</button>
+</div>
+<div class="panel" aria-live="polite"><p id="rev"></p></div>
+
+<h2>Where it stands</h2>
+<ol>
+<li class="on"><b>Done</b><br>Core software and hardware integration with a specialist R&amp;D partner, tested in simulations. Pre-revenue.</li>
+<li><b>Next</b><br>Product readiness and manufacturing.</li>
+<li><b>Then</b><br>Market launch and distribution.</li>
+</ol>
+
+<h2>The raise</h2>
+<div class="big">₹30 crore</div>
+<p>For hardware readiness and production, software and IP, marketing and distribution, and working capital.</p>
+
+<h2>Interested?</h2>
+<p>We’d like to hear from venture funds, angels, family offices and strategic investors. Reply to the person who sent you this link. Further details follow an initial discussion and a signed confidentiality agreement.</p>
+
+<footer>Private and confidential. For the intended recipient only; please don’t forward or publish. This is not an offer or invitation to subscribe for securities. Market figures are third-party estimates and have not been independently verified.</footer>
+</main>
+<script>
+const day=[["8 am","Morning walk","Location tracking shows where your pet is."],["1 pm","Home alone","Two-way communication lets you check in from work."],["5 pm","Something’s different","A behaviour alert flags a change from the usual pattern."],["9 pm","Care, remembered","Health and vaccination reminders keep the next step in view."]];
+const $=id=>document.getElementById(id),r=$("r");
+function show(){const [a,b,c]=day[r.value];$("time").textContent=a;$("t").textContent=b;$("d").textContent=c;r.setAttribute("aria-valuetext",a+", "+b)}
+r.oninput=show;show();
+const rev=["The wearable is the entry point: a one-time sale that starts the relationship.","An app subscription is designed to bring recurring revenue for each active pet.","Over time, owners can be offered pet care products and services from the same place."];
+const bs=[...$("tabs").children];
+bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));$("rev").textContent=rev[i]});
+$("rev").textContent=rev[0];
+</script>
+</body>
+</html>
